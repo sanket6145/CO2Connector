@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CO2Connect — India's CO₂ &amp; Industrial Gas Marketplace</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F3F8FA;
+  --bg-alt:#E6EFF2;
+  --ink:#0E232E;
+  --ink-soft:#3E5A67;
+  --ink-faint:#7C939C;
+  --primary:#1F3A52;
+  --primary-deep:#0F2131;
+  --accent:#FF6B35;
+  --accent-deep:#E1531F;
+  --cyan:#2FB6E0;
+  --success:#2E9E5B;
+  --warn:#C98A1D;
+  --danger:#D6473C;
+  --border:#D7E2E6;
+  --card:#FFFFFF;
+  --radius:8px;
+  --shadow:0 2px 10px rgba(15,40,55,0.06);
+  --shadow-lg:0 12px 32px rgba(15,40,55,0.14);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased;}
+h1,h2,h3,h4,.display{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:0.02em;color:var(--primary-deep);margin:0;}
+.mono{font-family:'JetBrains Mono',monospace;}
+a{color:inherit;text-decoration:none;}
+button{font-family:'Inter',sans-serif;cursor:pointer;}
+.container{max-width:1180px;margin:0 auto;padding:0 24px;}
+::selection{background:var(--accent);color:#fff;}
+
+.navbar{position:sticky;top:0;z-index:100;background:var(--primary-deep);border-bottom:3px solid var(--accent);}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;padding:14px 24px;max-width:1180px;margin:0 auto;}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;font-family:'Oswald',sans-serif;font-size:22px;letter-spacing:0.03em;}
+.brand .dot{width:10px;height:10px;background:var(--accent);border-radius:2px;display:inline-block;}
+.nav-links{display:flex;gap:6px;align-items:center;}
+.nav-links button{background:transparent;border:none;color:#CBD9DF;padding:10px 16px;font-size:13px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;border-radius:6px;transition:all .15s;}
+.nav-links button:hover,.nav-links button.active{background:rgba(255,255,255,0.08);color:#fff;}
+.nav-links button.cta-nav{background:var(--accent);color:#fff;}
+.nav-links button.cta-nav:hover{background:var(--accent-deep);}
+.hamburger{display:none;background:transparent;border:1px solid #34505f;color:#fff;padding:8px 10px;border-radius:6px;}
+@media(max-width:860px){
+  .nav-links{position:fixed;top:60px;left:0;right:0;background:var(--primary-deep);flex-direction:column;align-items:stretch;padding:10px;display:none;gap:2px;border-bottom:3px solid var(--accent);}
+  .nav-links.open{display:flex;}
+  .nav-links button{text-align:left;width:100%;}
+  .hamburger{display:block;}
+}
+
+.hero{background:linear-gradient(180deg,var(--primary-deep) 0%,var(--primary) 100%);color:#fff;padding:64px 0 40px;position:relative;overflow:hidden;}
+.hero .container{display:grid;grid-template-columns:1.1fr 0.9fr;gap:40px;align-items:center;}
+@media(max-width:860px){.hero .container{grid-template-columns:1fr;}}
+.eyebrow{font-family:'JetBrains Mono',monospace;color:var(--cyan);font-size:13px;letter-spacing:0.12em;text-transform:uppercase;margin-bottom:14px;}
+.hero h1{font-size:44px;line-height:1.08;color:#fff;}
+.hero h1 .hl{color:var(--accent);}
+.hero p.sub{font-family:'Inter';color:#C6D6DC;font-size:16px;line-height:1.6;margin-top:16px;max-width:520px;}
+.hero-actions{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap;}
+.btn{padding:13px 24px;border-radius:6px;border:none;font-weight:700;font-size:13.5px;letter-spacing:0.03em;text-transform:uppercase;transition:transform .12s, box-shadow .12s;display:inline-flex;align-items:center;gap:8px;}
+.btn:active{transform:translateY(1px);}
+.btn-primary{background:var(--accent);color:#fff;}
+.btn-primary:hover{background:var(--accent-deep);box-shadow:0 6px 18px rgba(255,107,53,0.35);}
+.btn-outline{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,0.4);}
+.btn-outline:hover{border-color:#fff;background:rgba(255,255,255,0.06);}
+.btn-dark{background:var(--primary-deep);color:#fff;}
+.btn-dark:hover{background:#081521;}
+.btn-sm{padding:8px 14px;font-size:12px;}
+
+.gauge-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.gauge-card{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.14);border-radius:14px;padding:26px;backdrop-filter:blur(4px);width:100%;max-width:340px;}
+.gauge-label{font-family:'JetBrains Mono';font-size:12px;color:var(--cyan);text-align:center;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:6px;}
+#gaugeNeedle{transform-origin:150px 150px;transition:transform 1.4s cubic-bezier(.2,.9,.25,1);}
+.gauge-stats{display:flex;justify-content:space-around;margin-top:14px;}
+.gauge-stat{text-align:center;}
+.gauge-stat .n{font-family:'JetBrains Mono';font-size:22px;font-weight:600;color:#fff;}
+.gauge-stat .l{font-size:10.5px;color:#9FB6BE;text-transform:uppercase;letter-spacing:0.06em;}
+
+.cyl-divider{height:26px;background:repeating-linear-gradient(90deg,var(--primary) 0 8px,var(--accent) 8px 10px,var(--primary) 10px 18px,transparent 18px 26px);opacity:0.9;}
+
+section{padding:64px 0;}
+.section-head{max-width:640px;margin-bottom:36px;}
+.section-head .eyebrow{color:var(--accent-deep);}
+.section-head h2{font-size:30px;color:var(--ink);}
+.section-head p{color:var(--ink-soft);margin-top:10px;line-height:1.6;}
+.bg-alt{background:var(--bg-alt);}
+
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px;}
+.cat-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px 16px;text-align:center;transition:.15s;cursor:pointer;}
+.cat-card:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:var(--shadow);}
+.cat-card .ico{font-size:26px;}
+.cat-card .nm{font-weight:600;font-size:13.5px;margin-top:8px;color:var(--primary-deep);}
+
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px;background:var(--card);padding:16px;border-radius:var(--radius);border:1px solid var(--border);}
+.filters input,.filters select{padding:10px 12px;border:1px solid var(--border);border-radius:6px;font-family:'Inter';font-size:13.5px;background:#fff;color:var(--ink);}
+.filters input{flex:1;min-width:180px;}
+.seller-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px;}
+.seller-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px;}
+.seller-top{display:flex;justify-content:space-between;align-items:flex-start;}
+.seller-name{font-family:'Oswald';font-size:17px;color:var(--primary-deep);text-transform:none;letter-spacing:0;}
+.badge{font-size:10.5px;padding:3px 8px;border-radius:20px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;}
+.badge-verified{background:#E4F5EA;color:var(--success);}
+.badge-pending{background:#FBF0DD;color:var(--warn);}
+.seller-meta{font-size:12.5px;color:var(--ink-soft);display:flex;gap:6px;align-items:center;flex-wrap:wrap;}
+.chip{background:var(--bg-alt);color:var(--primary);padding:4px 10px;border-radius:20px;font-size:11.5px;font-weight:600;}
+.seller-price{font-family:'JetBrains Mono';font-size:20px;color:var(--accent-deep);font-weight:600;margin-top:2px;}
+.seller-price span{font-size:11px;color:var(--ink-faint);font-family:'Inter';}
+.seller-actions{display:flex;gap:8px;margin-top:auto;padding-top:8px;}
+.empty-state{padding:50px 20px;text-align:center;color:var(--ink-faint);border:1.5px dashed var(--border);border-radius:var(--radius);}
+
+.form-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:32px;box-shadow:var(--shadow);max-width:640px;}
+.form-row{margin-bottom:18px;}
+.form-row label{display:block;font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:var(--primary);margin-bottom:6px;}
+.form-row input,.form-row select,.form-row textarea{width:100%;padding:12px 14px;border:1.5px solid var(--border);border-radius:6px;font-family:'Inter';font-size:14px;background:#fff;color:var(--ink);}
+.form-row input:focus,.form-row select:focus,.form-row textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent);}
+.form-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+@media(max-width:560px){.form-grid-2{grid-template-columns:1fr;}}
+.help{font-size:12px;color:var(--ink-faint);margin-top:5px;}
+
+.match-box{margin-top:28px;}
+.match-box h3{font-size:17px;color:var(--ink);margin-bottom:14px;}
+
+.admin-login-wrap{display:flex;justify-content:center;padding:70px 20px;}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:30px;}
+.stat-card{background:var(--card);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:8px;padding:18px;}
+.stat-card .n{font-family:'JetBrains Mono';font-size:28px;font-weight:600;color:var(--primary-deep);}
+.stat-card .l{font-size:12px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:0.04em;margin-top:2px;}
+.admin-tabs{display:flex;gap:4px;margin-bottom:20px;border-bottom:2px solid var(--border);flex-wrap:wrap;}
+.admin-tabs button{background:transparent;border:none;padding:12px 18px;font-weight:700;font-size:13px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:0.03em;border-bottom:3px solid transparent;margin-bottom:-2px;}
+.admin-tabs button.active{color:var(--primary-deep);border-bottom-color:var(--accent);}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:8px;overflow:hidden;box-shadow:var(--shadow);}
+th,td{padding:12px 14px;text-align:left;font-size:13px;border-bottom:1px solid var(--border);}
+th{background:var(--bg-alt);text-transform:uppercase;font-size:11px;letter-spacing:0.04em;color:var(--ink-soft);}
+tr:last-child td{border-bottom:none;}
+.table-wrap{overflow-x:auto;}
+.pill-btn{border:none;padding:6px 12px;border-radius:5px;font-size:11.5px;font-weight:700;text-transform:uppercase;margin-right:6px;}
+.pill-approve{background:#E4F5EA;color:var(--success);}
+.pill-reject{background:#FBEAE8;color:var(--danger);}
+.pill-del{background:var(--bg-alt);color:var(--ink-soft);}
+
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--primary-deep);color:#fff;padding:14px 22px;border-radius:8px;font-size:13.5px;font-weight:600;box-shadow:var(--shadow-lg);z-index:999;transition:transform .3s;border-left:4px solid var(--accent);}
+#toast.show{transform:translateX(-50%) translateY(0);}
+
+footer{background:var(--primary-deep);color:#8FA5AE;padding:36px 0;text-align:center;font-size:13px;}
+footer .brand{justify-content:center;margin-bottom:10px;}
+
+.view{display:none;}
+.view.active{display:block;}
+.hidden{display:none !important;}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid rgba(0,0,0,0.15);border-top-color:var(--accent);border-radius:50%;animation:spin .7s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-inner">
+    <div class="brand"><span class="dot"></span>CO2CONNECT</div>
+    <button class="hamburger" id="hamBtn">☰</button>
+    <div class="nav-links" id="navLinks">
+      <button data-view="home">होम</button>
+      <button data-view="marketplace">Suppliers शोधा</button>
+      <button data-view="request">CO₂ हवी आहे</button>
+      <button data-view="seller" class="cta-nav">Seller म्हणून जोडा</button>
+      <button data-view="admin">Admin <span id="navNotifDot" class="hidden" style="display:inline-block;width:8px;height:8px;background:var(--accent);border-radius:50%;margin-left:4px;vertical-align:middle;"></span></button>
+    </div>
+  </div>
+</nav>
+
+<!-- ================= HOME ================= -->
+<div class="view active" id="view-home">
+  <section class="hero">
+    <div class="container">
+      <div>
+        <div class="eyebrow">भारतातील पहिले dedicated CO₂ मार्केटप्लेस</div>
+        <h1>Industrial Gases पासून Event Smoker and Gases पर्यंत — <span class="hl">CO₂ Supplier</span> एका क्लिकवर.</h1>
+        <p class="sub">Manufacturer, Supplier, Distributor आणि Hotel, DJ, Wedding, Beverage, Medical, Industrial ग्राहक — सगळे एकाच Platform वर. Price compare करा, Stock बघा, थेट Order करा.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" data-view="request">CO₂ Requirement पाठवा →</button>
+          <button class="btn btn-outline" data-view="seller">Supplier म्हणून List व्हा</button>
+        </div>
+      </div>
+      <div class="gauge-wrap">
+        <div class="gauge-card">
+          <div class="gauge-label">Live Match Rate</div>
+          <svg viewBox="0 0 300 170" width="100%">
+            <path d="M20,150 A130,130 0 0,1 280,150" fill="none" stroke="#1a3244" stroke-width="18"/>
+            <path d="M20,150 A130,130 0 0,1 280,150" fill="none" stroke="var(--cyan)" stroke-width="18" stroke-dasharray="408" stroke-dashoffset="60" stroke-linecap="round"/>
+            <g id="gaugeNeedle" transform="rotate(-90,150,150)">
+              <line x1="150" y1="150" x2="150" y2="35" stroke="var(--accent)" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="150" cy="150" r="9" fill="var(--accent)"/>
+            </g>
+          </svg>
+          <div class="gauge-stats">
+            <div class="gauge-stat"><div class="n" id="statSuppliers">0</div><div class="l">Suppliers</div></div>
+            <div class="gauge-stat"><div class="n" id="statCities">0</div><div class="l">Cities</div></div>
+            <div class="gauge-stat"><div class="n" id="statRequests">0</div><div class="l">Requests</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="cyl-divider"></div>
+
+  <section>
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Categories</div>
+        <h2>कोणत्याही Use Case साठी CO₂</h2>
+        <p>Category निवडा — जवळचे Suppliers लगेच बघा.</p>
+      </div>
+      <div class="cat-grid" id="catGrid"></div>
+    </div>
+  </section>
+
+  <section class="bg-alt">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">कसं चालतं</div>
+        <h2>3 Steps मध्ये Order</h2>
+      </div>
+      <div class="cat-grid">
+        <div class="cat-card"><div class="ico">📝</div><div class="nm">Requirement टाका</div></div>
+        <div class="cat-card"><div class="ico">🔎</div><div class="nm">Best Supplier बघा</div></div>
+        <div class="cat-card"><div class="ico">🚚</div><div class="nm">थेट Delivery घ्या</div></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= MARKETPLACE ================= -->
+<div class="view" id="view-marketplace">
+  <section>
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Marketplace</div>
+        <h2>Verified CO₂ Suppliers</h2>
+        <p>City आणि Category नुसार शोधा, Price Compare करा.</p>
+      </div>
+      <div class="filters">
+        <input type="text" id="searchBox" placeholder="Business, City किंवा Product शोधा...">
+        <select id="filterCategory"></select>
+        <select id="filterCity"><option value="">सर्व City</option></select>
+      </div>
+      <div class="seller-grid" id="sellerGrid"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= BUYER REQUEST ================= -->
+<div class="view" id="view-request">
+  <section>
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">CO₂ हवी आहे?</div>
+        <h2>तुमची Requirement टाका</h2>
+        <p>1 Form भरा — जवळचे Matching Suppliers लगेच दिसतील.</p>
+      </div>
+      <div class="form-card">
+        <form id="requestForm" novalidate>
+          <div class="form-grid-2">
+            <div class="form-row"><label>तुमचं नाव *</label><input type="text" id="rqName"></div>
+            <div class="form-row"><label>Mobile Number *</label><input type="tel" inputmode="numeric" id="rqPhone" placeholder="9876543210"></div>
+          </div>
+          <div class="form-grid-2">
+            <div class="form-row"><label>City *</label><input list="cityList" id="rqCity" placeholder="उदा. Pune"></div>
+            <div class="form-row"><label>Category *</label>
+              <select id="rqCategory"></select>
+            </div>
+          </div>
+          <div class="form-grid-2">
+            <div class="form-row"><label>Quantity (Cylinders)</label><input type="number" min="1" id="rqQty" placeholder="10"></div>
+            <div class="form-row"><label>कधी हवं आहे?</label>
+              <select id="rqUrgency">
+                <option value="Emergency (30 min)">Emergency (30 मिनिटांत)</option>
+                <option value="Today">आज</option>
+                <option value="Tomorrow">उद्या</option>
+                <option value="This Week">या आठवड्यात</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row"><label>Use Case / Notes</label><textarea id="rqNotes" rows="3" placeholder="उदा. 100 लोकांची Birthday Party"></textarea></div>
+          <button type="button" id="rqSubmitBtn" class="btn btn-primary" style="width:100%;justify-content:center;">Matching Suppliers शोधा →</button>
+        </form>
+        <div class="match-box hidden" id="matchBox">
+          <h3 id="matchHeading"></h3>
+          <div class="seller-grid" id="matchResults"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= SELLER SIGNUP ================= -->
+<div class="view" id="view-seller">
+  <section>
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Supplier Signup</div>
+        <h2>तुमचा CO₂ Business List करा</h2>
+        <p>Form भरल्यावर Admin verify करून तुमची Listing Marketplace वर Live करेल.</p>
+      </div>
+      <div class="form-card">
+        <form id="sellerForm" novalidate>
+          <div class="form-grid-2">
+            <div class="form-row"><label>Business Name *</label><input type="text" id="slBusiness"></div>
+            <div class="form-row"><label>Owner Name *</label><input type="text" id="slOwner"></div>
+          </div>
+          <div class="form-grid-2">
+            <div class="form-row"><label>Mobile Number *</label><input type="tel" inputmode="numeric" id="slPhone" placeholder="9876543210"></div>
+            <div class="form-row"><label>Email</label><input type="email" id="slEmail"></div>
+          </div>
+          <div class="form-grid-2">
+            <div class="form-row"><label>City *</label><input list="cityList" id="slCity"></div>
+            <div class="form-row"><label>GST Number</label><input type="text" id="slGst" placeholder="Optional"></div>
+          </div>
+          <div class="form-row"><label>Category (एकापेक्षा जास्त निवडू शकता) *</label>
+            <select multiple id="slCategory" style="height:120px;"></select>
+            <div class="help">Ctrl/Cmd दाबून multiple category निवडा</div>
+          </div>
+          <div class="form-grid-2">
+            <div class="form-row"><label>Price per Cylinder (₹) *</label><input type="number" min="1" id="slPrice"></div>
+            <div class="form-row"><label>Available Stock (Cylinders)</label><input type="number" min="0" id="slStock" placeholder="50"></div>
+          </div>
+          <div class="form-row"><label>Products / Description</label><textarea id="slDesc" rows="3" placeholder="उदा. Food Grade CO2, Dry Ice, Bulk Tank"></textarea></div>
+          <button type="button" id="slSubmitBtn" class="btn btn-primary" style="width:100%;justify-content:center;">Listing Submit करा →</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= ADMIN ================= -->
+<div class="view" id="view-admin">
+  <div id="adminLoginView" class="admin-login-wrap">
+    <div class="form-card">
+      <div class="section-head" style="margin-bottom:20px;">
+        <div class="eyebrow">Restricted Access</div>
+        <h2>Admin Login</h2>
+      </div>
+      <form id="adminLoginForm">
+        <div class="form-row"><label>Email</label><input required type="text" inputmode="email" autocomplete="username" id="adEmail" placeholder="तुमचा Admin Email टाका"></div>
+        <div class="form-row"><label>Password</label>
+          <div style="display:flex;gap:8px;">
+            <input required type="password" autocomplete="current-password" id="adPass" style="flex:1;" placeholder="Password टाका">
+            <button type="button" id="togglePassBtn" class="btn btn-outline btn-sm" style="color:var(--primary);border-color:var(--border);white-space:nowrap;">👁 बघा</button>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-dark" style="width:100%;justify-content:center;">Login</button>
+        <div id="adminErr" class="help hidden" style="color:var(--danger);margin-top:10px;">चुकीचा Email किंवा Password. कृपया पुन्हा प्रयत्न करा.</div>
+      </form>
+    </div>
+  </div>
+
+  <div class="view" id="adminDashView">
+    <section>
+      <div class="container">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:26px;flex-wrap:wrap;gap:10px;">
+          <div class="section-head" style="margin-bottom:0;">
+            <div class="eyebrow">Admin Panel</div>
+            <h2>Dashboard</h2>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-outline btn-sm" style="color:var(--primary);border-color:var(--border);" id="downloadSellersBtn">📥 Sellers Report</button>
+            <button class="btn btn-outline btn-sm" style="color:var(--primary);border-color:var(--border);" id="downloadRequestsBtn">📥 Requests Report</button>
+            <button class="btn btn-outline" style="color:var(--primary);border-color:var(--border);" id="adminLogoutBtn">Logout</button>
+          </div>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat-card"><div class="n" id="admStatTotal">0</div><div class="l">Total Sellers</div></div>
+          <div class="stat-card"><div class="n" id="admStatPending">0</div><div class="l">Pending Approval</div></div>
+          <div class="stat-card"><div class="n" id="admStatApproved">0</div><div class="l">Approved / Live</div></div>
+          <div class="stat-card"><div class="n" id="admStatRequests">0</div><div class="l">Buyer Requests</div></div>
+        </div>
+
+        <div class="admin-tabs">
+          <button class="active" data-tab="sellers">Sellers</button>
+          <button data-tab="requests">Buyer Requests</button>
+          <button data-tab="notifications">Notifications <span id="notifTabBadge" class="hidden" style="background:var(--accent);color:#fff;border-radius:20px;padding:1px 7px;font-size:10.5px;margin-left:4px;">0</span></button>
+          <button data-tab="settings">Settings</button>
+          <button data-tab="admins">Admins</button>
+        </div>
+
+        <div id="adminTabSellers">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Business</th><th>Owner</th><th>City</th><th>Category</th><th>Price</th><th>Status</th><th>Action</th></tr></thead>
+              <tbody id="adminSellerTable"></tbody>
+            </table>
+          </div>
+        </div>
+        <div id="adminTabRequests" class="hidden">
+          <div class="filters">
+            <select id="adminReqCityFilter"><option value="">सर्व City</option></select>
+            <select id="adminReqStatusFilter">
+              <option value="">सर्व Status</option>
+              <option value="pending">Pending</option>
+              <option value="completed">Delivery Completed</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Name</th><th>Phone</th><th>City</th><th>Category</th><th>Qty</th><th>Urgency</th><th>Date</th><th>Status</th><th>Action</th></tr></thead>
+              <tbody id="adminRequestTable"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="adminTabNotifications" class="hidden">
+          <div style="display:flex;justify-content:flex-end;margin-bottom:14px;">
+            <button class="btn btn-outline btn-sm" style="color:var(--primary);border-color:var(--border);" id="clearNotifBtn">सर्व Clear करा</button>
+          </div>
+          <div id="notifList"></div>
+        </div>
+
+        <div id="adminTabSettings" class="hidden">
+          <div class="form-card" style="max-width:100%;">
+            <div class="section-head" style="margin-bottom:20px;">
+              <div class="eyebrow">Email Notifications (SMTP)</div>
+              <h2 style="font-size:20px;">नवीन Registration / Request आल्यावर Email Notify करा</h2>
+              <p>हे Optional आहे. Gmail वापरत असाल तर Google Account वरून "App Password" बनवा आणि खाली टाका. Configure नसेल तर Email जाणार नाही, पण "Notifications" Tab मध्ये सर्व Activity दिसतच राहील.</p>
+            </div>
+            <div class="form-row"><label>Admin Notification Email (कुठे Email यायचा)</label><input type="email" id="stAdminEmail" placeholder="tumcha@email.com"></div>
+            <div class="form-grid-2">
+              <div class="form-row"><label>SMTP Host</label><input type="text" id="stSmtpHost" placeholder="smtp.gmail.com"></div>
+              <div class="form-row"><label>SMTP Port</label><input type="number" id="stSmtpPort" placeholder="587"></div>
+            </div>
+            <div class="form-grid-2">
+              <div class="form-row"><label>SMTP User (Email)</label><input type="text" id="stSmtpUser" placeholder="yourgmail@gmail.com"></div>
+              <div class="form-row"><label>SMTP Password / App Password</label><input type="password" id="stSmtpPass" placeholder="App Password"></div>
+            </div>
+            <div class="form-row"><label>From Email (Optional)</label><input type="email" id="stFromEmail" placeholder="Same as SMTP User असेल तर रिकामं ठेवा"></div>
+            <div class="form-row" style="display:flex;align-items:center;gap:10px;">
+              <input type="checkbox" id="stEnableEmail" style="width:auto;">
+              <label style="margin:0;">Email Notifications चालू करा (Enable)</label>
+            </div>
+            <button type="button" id="saveSettingsBtn" class="btn btn-primary" style="width:100%;justify-content:center;">Settings Save करा</button>
+          </div>
+        </div>
+
+        <div id="adminTabAdmins" class="hidden">
+          <div class="form-card" style="max-width:100%;margin-bottom:20px;">
+            <div class="section-head" style="margin-bottom:20px;">
+              <div class="eyebrow">Team Access</div>
+              <h2 style="font-size:20px;">नवीन Admin Add करा</h2>
+              <p>इथून तुम्ही दुसऱ्या व्यक्तीला Admin Panel चा Access देऊ शकता. त्यांना खालचा Email + Password देऊन ते Login करू शकतील.</p>
+            </div>
+            <div class="form-grid-2">
+              <div class="form-row"><label>नवीन Admin Email</label><input type="text" inputmode="email" id="naEmail" placeholder="newadmin@email.com"></div>
+              <div class="form-row"><label>Password</label><input type="text" id="naPass" placeholder="किमान 4 अक्षरी Password"></div>
+            </div>
+            <button type="button" id="addAdminBtn" class="btn btn-primary" style="width:100%;justify-content:center;">Admin Add करा</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Email</th><th>Added On</th><th>Role</th><th>Action</th></tr></thead>
+              <tbody id="adminListTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<datalist id="cityList">
+  <option value="Pune"><option value="Mumbai"><option value="Nashik"><option value="Nagpur">
+  <option value="Kolhapur"><option value="Satara"><option value="Aurangabad"><option value="Solapur">
+  <option value="Thane"><option value="Sangli"><option value="Ahmednagar"><option value="Ratnagiri">
+</datalist>
+
+<div id="toast"></div>
+
+<footer>
+  <div class="container">
+    <div class="brand" style="color:#fff;"><span class="dot"></span>CO2CONNECT</div>
+    <div>India's Digital Operating System for CO₂ &amp; Industrial Gas Industry</div>
+  </div>
+</footer>
+
+<script>
+/* ================= CONFIG ================= */
+const API_BASE = ''; // same origin (frontend served by same backend)
+
+const CATEGORIES = [
+  {key:"DJ", label:"DJ / Party", ico:"🎧"},
+  {key:"Birthday", label:"Birthday", ico:"🎂"},
+  {key:"Wedding", label:"Wedding", ico:"💍"},
+  {key:"Hotel", label:"Hotel / Restaurant", ico:"🏨"},
+  {key:"Beverage", label:"Beverage / Brewery", ico:"🥤"},
+  {key:"DryIce", label:"Dry Ice", ico:"❄️"},
+  {key:"FireSafety", label:"Fire Safety", ico:"🔥"},
+  {key:"Medical", label:"Medical", ico:"🏥"},
+  {key:"Industrial", label:"Industrial / Welding", ico:"🏭"},
+  {key:"Food", label:"Food Industry", ico:"🍴"},
+];
+function categoryLabel(key){ const c = CATEGORIES.find(c=>c.key===key); return c ? c.label : key; }
+function escapeHTML(str){ return String(str||'').replace(/[&<>"']/g, m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+
+/* ================= API HELPER ================= */
+function getToken(){ return localStorage.getItem('co2_token') || ''; }
+function setToken(t){ if(t) localStorage.setItem('co2_token', t); else localStorage.removeItem('co2_token'); }
+
+async function api(path, opts={}){
+  const headers = Object.assign({'Content-Type':'application/json'}, opts.headers||{});
+  const token = getToken();
+  if(token) headers['Authorization'] = 'Bearer ' + token;
+  const res = await fetch(API_BASE + path, Object.assign({}, opts, {headers}));
+  let data = null;
+  try{ data = await res.json(); }catch(e){ data = null; }
+  if(!res.ok){
+    const msg = (data && data.error) ? data.error : ('Error ' + res.status);
+    throw new Error(msg);
+  }
+  return data;
+}
+
+/* ================= TOAST ================= */
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(()=>t.classList.remove('show'), 2800);
+}
+
+/* ================= NAV / ROUTING ================= */
+function showView(name){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.getElementById('view-'+name).classList.add('active');
+  document.querySelectorAll('.nav-links > button').forEach(b=>{
+    b.classList.toggle('active', b.dataset.view===name);
+  });
+  document.getElementById('navLinks').classList.remove('open');
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(name==='marketplace') renderMarketplace();
+  if(name==='admin') renderAdminGate();
+}
+document.querySelectorAll('[data-view]').forEach(el=>{
+  el.addEventListener('click', ()=>showView(el.dataset.view));
+});
+document.getElementById('hamBtn').addEventListener('click', ()=>{
+  document.getElementById('navLinks').classList.toggle('open');
+});
+
+/* ================= CATEGORY UI ================= */
+function renderCategoryGrid(){
+  const grid = document.getElementById('catGrid');
+  grid.innerHTML = CATEGORIES.map(c=>`
+    <div class="cat-card" data-cat="${c.key}">
+      <div class="ico">${c.ico}</div>
+      <div class="nm">${c.label}</div>
+    </div>`).join('');
+  grid.querySelectorAll('.cat-card').forEach(el=>{
+    el.addEventListener('click', ()=>{
+      showView('marketplace');
+      setTimeout(()=>{ document.getElementById('filterCategory').value = el.dataset.cat; renderMarketplace(); },50);
+    });
+  });
+}
+function populateCategorySelects(){
+  const opts = '<option value="">Category निवडा</option>' + CATEGORIES.map(c=>`<option value="${c.key}">${c.label}</option>`).join('');
+  document.getElementById('rqCategory').innerHTML = opts;
+  document.getElementById('filterCategory').innerHTML = '<option value="">सर्व Category</option>' + CATEGORIES.map(c=>`<option value="${c.key}">${c.label}</option>`).join('');
+  document.getElementById('slCategory').innerHTML = CATEGORIES.map(c=>`<option value="${c.key}">${c.label}</option>`).join('');
+}
+
+/* ================= MARKETPLACE ================= */
+function sellerCardHTML(s){
+  const cats = (s.category||[]).map(c=>`<span class="chip">${categoryLabel(c)}</span>`).join(' ');
+  const badge = s.status==='approved' ? '<span class="badge badge-verified">✓ Verified</span>' : '<span class="badge badge-pending">Pending</span>';
+  return `
+  <div class="seller-card">
+    <div class="seller-top">
+      <div class="seller-name">${escapeHTML(s.businessName)}</div>
+      ${badge}
+    </div>
+    <div class="seller-meta">📍 ${escapeHTML(s.city)} &nbsp;|&nbsp; 👤 ${escapeHTML(s.ownerName)}</div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;">${cats}</div>
+    <div style="font-size:12.5px;color:var(--ink-soft);">${escapeHTML(s.desc||'')}</div>
+    <div class="seller-price">₹${s.price} <span>/ cylinder</span></div>
+    <div class="seller-meta">📦 Stock: ${s.stock!=null?s.stock:'—'} cylinders</div>
+    <div class="seller-actions">
+      <a class="btn btn-primary btn-sm" href="https://wa.me/91${s.phone}" target="_blank" rel="noopener">WhatsApp करा</a>
+      <a class="btn btn-outline btn-sm" style="color:var(--primary);border-color:var(--border);" href="tel:${s.phone}">📞 Call</a>
+    </div>
+  </div>`;
+}
+
+let _lastSellers = [];
+async function populateCityFilter(){
+  const sel = document.getElementById('filterCity');
+  const current = sel.value;
+  const cities = [...new Set(_lastSellers.map(s=>s.city).filter(Boolean))].sort();
+  sel.innerHTML = '<option value="">सर्व City</option>' + cities.map(c=>`<option value="${c}">${c}</option>`).join('');
+  sel.value = current;
+}
+async function renderMarketplace(){
+  const grid = document.getElementById('sellerGrid');
+  grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><span class="spin"></span> Loading...</div>`;
+  try{
+    const search = document.getElementById('searchBox').value.trim();
+    const cat = document.getElementById('filterCategory').value;
+    const city = document.getElementById('filterCity').value;
+    const qs = new URLSearchParams();
+    if(search) qs.set('search', search);
+    if(cat) qs.set('category', cat);
+    if(city) qs.set('city', city);
+    const sellers = await api('/api/sellers?' + qs.toString());
+    _lastSellers = await api('/api/sellers'); // full approved list, for city dropdown
+    await populateCityFilter();
+    document.getElementById('filterCity').value = city;
+
+    if(sellers.length===0){
+      grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">कोणतेही Supplier सापडले नाहीत. Filter बदलून पहा.</div>`;
+      return;
+    }
+    grid.innerHTML = sellers.map(sellerCardHTML).join('');
+  }catch(err){
+    grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">Data Load करता आलं नाही. Internet / Server तपासा.</div>`;
+  }
+}
+['searchBox','filterCategory','filterCity'].forEach(id=>{
+  document.getElementById(id).addEventListener('input', renderMarketplace);
+  document.getElementById(id).addEventListener('change', renderMarketplace);
+});
+
+/* ================= BUYER REQUEST FORM ================= */
+document.getElementById('rqSubmitBtn').addEventListener('click', async function(){
+  const btn = this;
+  try{
+    const name = document.getElementById('rqName').value.trim();
+    const phoneRaw = document.getElementById('rqPhone').value.trim();
+    const phone = phoneRaw.replace(/\D/g,'').slice(-10);
+    const city = document.getElementById('rqCity').value.trim();
+    const category = document.getElementById('rqCategory').value;
+
+    if(!name){ toast("कृपया तुमचं नाव टाका"); document.getElementById('rqName').focus(); return; }
+    if(phone.length!==10){ toast("कृपया योग्य 10 अंकी Mobile Number टाका"); document.getElementById('rqPhone').focus(); return; }
+    if(!city){ toast("कृपया City टाका"); document.getElementById('rqCity').focus(); return; }
+    if(!category){ toast("कृपया Category निवडा"); document.getElementById('rqCategory').focus(); return; }
+
+    btn.disabled = true; btn.innerHTML = '<span class="spin"></span> पाठवत आहे...';
+
+    const body = {
+      name, phone, city, category,
+      qty: document.getElementById('rqQty').value || '-',
+      urgency: document.getElementById('rqUrgency').value,
+      notes: document.getElementById('rqNotes').value.trim(),
+    };
+    const result = await api('/api/requests', { method:'POST', body: JSON.stringify(body) });
+    toast("तुमची Requirement Submit झाली!");
+
+    const matches = result.matches || [];
+    let heading = '';
+    if(result.matchType==='exact'){
+      heading = `${matches.length} Matching Supplier${matches.length>1?'s':''} सापडले — ${city}, ${categoryLabel(category)}`;
+    } else if(result.matchType==='category_only'){
+      heading = `तुमच्या City मध्ये direct match नाही, पण या Category चे Suppliers इथे आहेत:`;
+    } else {
+      heading = `सध्या Exact Match सापडला नाही — तुमची Request Suppliers कडे पाठवण्यात आली आहे, लवकरच संपर्क होईल.`;
+    }
+    document.getElementById('matchHeading').textContent = heading;
+    document.getElementById('matchResults').innerHTML = matches.map(sellerCardHTML).join('');
+    document.getElementById('matchBox').classList.remove('hidden');
+    document.getElementById('requestForm').reset();
+    populateCategorySelects();
+    try{
+      const mb = document.getElementById('matchBox');
+      if(mb.scrollIntoView) mb.scrollIntoView({behavior:'smooth', block:'start'});
+    }catch(scrollErr){}
+    updateHomeStats();
+  }catch(err){
+    toast(err.message || "काहीतरी चूक झाली, कृपया पुन्हा प्रयत्न करा");
+  }finally{
+    btn.disabled = false; btn.innerHTML = 'Matching Suppliers शोधा →';
+  }
+});
+
+/* ================= SELLER SIGNUP FORM ================= */
+document.getElementById('slSubmitBtn').addEventListener('click', async function(){
+  const btn = this;
+  try{
+    const businessName = document.getElementById('slBusiness').value.trim();
+    const ownerName = document.getElementById('slOwner').value.trim();
+    const phoneRaw = document.getElementById('slPhone').value.trim();
+    const phone = phoneRaw.replace(/\D/g,'').slice(-10);
+    const city = document.getElementById('slCity').value.trim();
+    const priceVal = document.getElementById('slPrice').value;
+    const catSelect = document.getElementById('slCategory');
+    const chosenCats = Array.from(catSelect.selectedOptions).map(o=>o.value);
+
+    if(!businessName){ toast("कृपया Business Name टाका"); document.getElementById('slBusiness').focus(); return; }
+    if(!ownerName){ toast("कृपया Owner Name टाका"); document.getElementById('slOwner').focus(); return; }
+    if(phone.length!==10){ toast("कृपया योग्य 10 अंकी Mobile Number टाका"); document.getElementById('slPhone').focus(); return; }
+    if(!city){ toast("कृपया City टाका"); document.getElementById('slCity').focus(); return; }
+    if(chosenCats.length===0){ toast("किमान एक Category निवडा"); return; }
+    if(!priceVal || Number(priceVal)<=0){ toast("कृपया योग्य Price टाका"); document.getElementById('slPrice').focus(); return; }
+
+    btn.disabled = true; btn.innerHTML = '<span class="spin"></span> Submit होत आहे...';
+
+    const body = {
+      businessName, ownerName, phone,
+      email: document.getElementById('slEmail').value.trim(),
+      city,
+      gst: document.getElementById('slGst').value.trim(),
+      category: chosenCats,
+      price: Number(priceVal),
+      stock: document.getElementById('slStock').value ? Number(document.getElementById('slStock').value) : null,
+      desc: document.getElementById('slDesc').value.trim(),
+    };
+    await api('/api/sellers', { method:'POST', body: JSON.stringify(body) });
+    document.getElementById('sellerForm').reset();
+    toast("Listing Submit झाली! Admin Approve केल्यावर ती Marketplace वर दिसेल.");
+    updateHomeStats();
+  }catch(err){
+    toast(err.message || "काहीतरी चूक झाली, कृपया पुन्हा प्रयत्न करा");
+  }finally{
+    btn.disabled = false; btn.innerHTML = 'Listing Submit करा →';
+  }
+});
+
+/* ================= ADMIN ================= */
+function isAdminLoggedIn(){ return !!getToken(); }
+function renderAdminGate(){
+  if(isAdminLoggedIn()){
+    document.getElementById('adminLoginView').classList.add('hidden');
+    document.getElementById('adminDashView').classList.add('active');
+    renderAdminDashboard();
+  } else {
+    document.getElementById('adminLoginView').classList.remove('hidden');
+    document.getElementById('adminDashView').classList.remove('active');
+  }
+}
+document.getElementById('togglePassBtn').addEventListener('click', ()=>{
+  const p = document.getElementById('adPass');
+  const btn = document.getElementById('togglePassBtn');
+  if(p.type==='password'){ p.type='text'; btn.textContent='🙈 लपवा'; }
+  else{ p.type='password'; btn.textContent='👁 बघा'; }
+});
+document.getElementById('adminLoginForm').addEventListener('submit', async function(e){
+  e.preventDefault();
+  const email = document.getElementById('adEmail').value.trim();
+  const password = document.getElementById('adPass').value.trim();
+  try{
+    const result = await api('/api/admin/login', { method:'POST', body: JSON.stringify({email, password}) });
+    setToken(result.token);
+    document.getElementById('adminErr').classList.add('hidden');
+    this.reset();
+    renderAdminGate();
+    toast("Admin म्हणून Login झालात");
+  }catch(err){
+    document.getElementById('adminErr').textContent = err.message || 'चुकीचा Email किंवा Password';
+    document.getElementById('adminErr').classList.remove('hidden');
+  }
+});
+document.getElementById('adminLogoutBtn').addEventListener('click', ()=>{
+  setToken(null);
+  renderAdminGate();
+});
+['adminReqCityFilter','adminReqStatusFilter'].forEach(id=>{
+  document.getElementById(id).addEventListener('change', renderAdminDashboard);
+});
+document.querySelectorAll('.admin-tabs button').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('.admin-tabs button').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('adminTabSellers').classList.toggle('hidden', btn.dataset.tab!=='sellers');
+    document.getElementById('adminTabRequests').classList.toggle('hidden', btn.dataset.tab!=='requests');
+    document.getElementById('adminTabNotifications').classList.toggle('hidden', btn.dataset.tab!=='notifications');
+    document.getElementById('adminTabSettings').classList.toggle('hidden', btn.dataset.tab!=='settings');
+    document.getElementById('adminTabAdmins').classList.toggle('hidden', btn.dataset.tab!=='admins');
+    if(btn.dataset.tab==='notifications'){ renderNotifications(); }
+    if(btn.dataset.tab==='settings'){ loadSettingsIntoForm(); }
+    if(btn.dataset.tab==='admins'){ renderAdminList(); }
+  });
+});
+
+let _allSellersCache = [];
+let _allRequestsCache = [];
+
+async function renderAdminDashboard(){
+  try{
+    const [sellers, requests, stats] = await Promise.all([
+      api('/api/sellers/admin/all'),
+      api('/api/requests/admin/all'),
+      api('/api/admin/export/stats'),
+    ]);
+    _allSellersCache = sellers;
+    _allRequestsCache = requests;
+
+    document.getElementById('admStatTotal').textContent = stats.total;
+    document.getElementById('admStatPending').textContent = stats.pending;
+    document.getElementById('admStatApproved').textContent = stats.approved;
+    document.getElementById('admStatRequests').textContent = stats.requests;
+
+    document.getElementById('adminSellerTable').innerHTML = sellers.map(s=>`
+      <tr>
+        <td><strong>${escapeHTML(s.businessName)}</strong><br><span class="mono" style="font-size:11px;color:var(--ink-faint);">${s.phone}</span></td>
+        <td>${escapeHTML(s.ownerName)}</td>
+        <td>${escapeHTML(s.city)}</td>
+        <td>${(s.category||[]).map(categoryLabel).join(', ')}</td>
+        <td class="mono">₹${s.price}</td>
+        <td>${s.status==='approved'?'<span class="badge badge-verified">Approved</span>':s.status==='rejected'?'<span class="badge" style="background:#FBEAE8;color:var(--danger);">Rejected</span>':'<span class="badge badge-pending">Pending</span>'}</td>
+        <td style="white-space:nowrap;">
+          ${s.status!=='approved'?`<button class="pill-btn pill-approve" onclick="adminSetStatus('${s.id}','approved')">Approve</button>`:''}
+          ${s.status!=='rejected'?`<button class="pill-btn pill-reject" onclick="adminSetStatus('${s.id}','rejected')">Reject</button>`:''}
+          <button class="pill-btn pill-del" onclick="adminDeleteSeller('${s.id}')">Delete</button>
+        </td>
+      </tr>`).join('') || `<tr><td colspan="7" style="text-align:center;color:var(--ink-faint);">अजून कोणीही Seller Signup केलेला नाही.</td></tr>`;
+
+    renderAdminRequestCityFilter(requests);
+    const reqCity = document.getElementById('adminReqCityFilter').value;
+    const reqStatus = document.getElementById('adminReqStatusFilter').value;
+    const filteredRequests = requests.filter(r=>{
+      if(reqCity && r.city!==reqCity) return false;
+      if(reqStatus && (r.status||'pending')!==reqStatus) return false;
+      return true;
+    });
+
+    document.getElementById('adminRequestTable').innerHTML = filteredRequests.map(r=>{
+      const st = r.status || 'pending';
+      const statusBadge = st==='completed'
+        ? '<span class="badge badge-verified">✓ Delivery Completed</span>'
+        : '<span class="badge badge-pending">Pending</span>';
+      return `
+      <tr>
+        <td>${escapeHTML(r.name)}</td>
+        <td class="mono">${r.phone}</td>
+        <td>${escapeHTML(r.city)}</td>
+        <td>${categoryLabel(r.category)}</td>
+        <td>${r.qty}</td>
+        <td>${r.urgency}</td>
+        <td>${new Date(r.createdAt).toLocaleDateString('en-IN')}</td>
+        <td>${statusBadge}</td>
+        <td style="white-space:nowrap;">
+          ${st!=='completed'?`<button class="pill-btn pill-approve" onclick="adminSetRequestStatus('${r.id}','completed')">Delivered</button>`:`<button class="pill-btn pill-reject" onclick="adminSetRequestStatus('${r.id}','pending')">Pending करा</button>`}
+          <button class="pill-btn pill-del" onclick="adminDeleteRequest('${r.id}')">Delete</button>
+        </td>
+      </tr>`;}).join('') || `<tr><td colspan="9" style="text-align:center;color:var(--ink-faint);">अजून कोणतीही Request आलेली नाही.</td></tr>`;
+
+    updateNotifBadge();
+  }catch(err){
+    if(String(err.message||'').includes('Session') || String(err.message||'').includes('token')){
+      setToken(null);
+      renderAdminGate();
+    }
+    toast(err.message || 'Dashboard Load करता आलं नाही');
+  }
+}
+function renderAdminRequestCityFilter(requests){
+  const sel = document.getElementById('adminReqCityFilter');
+  const current = sel.value;
+  const cities = [...new Set(requests.map(r=>r.city).filter(Boolean))].sort();
+  sel.innerHTML = '<option value="">सर्व City</option>' + cities.map(c=>`<option value="${c}">${c}</option>`).join('');
+  sel.value = current;
+}
+async function adminSetRequestStatus(id, status){
+  try{ await api('/api/requests/admin/'+id, { method:'PATCH', body: JSON.stringify({status}) }); renderAdminDashboard(); toast("Request Status update झाला"); }
+  catch(err){ toast(err.message); }
+}
+async function adminSetStatus(id, status){
+  try{ await api('/api/sellers/admin/'+id, { method:'PATCH', body: JSON.stringify({status}) }); renderAdminDashboard(); toast("Status update झाला"); }
+  catch(err){ toast(err.message); }
+}
+async function adminDeleteSeller(id){
+  if(!confirm("ही Listing कायमची Delete करायची आहे का?")) return;
+  try{ await api('/api/sellers/admin/'+id, { method:'DELETE' }); renderAdminDashboard(); toast("Listing Delete झाली"); }
+  catch(err){ toast(err.message); }
+}
+async function adminDeleteRequest(id){
+  if(!confirm("ही Request Delete करायची आहे का?")) return;
+  try{ await api('/api/requests/admin/'+id, { method:'DELETE' }); renderAdminDashboard(); toast("Request Delete झाली"); }
+  catch(err){ toast(err.message); }
+}
+
+/* ================= NOTIFICATIONS ================= */
+async function renderNotifications(){
+  const wrap = document.getElementById('notifList');
+  try{
+    const list = await api('/api/admin/notifications');
+    if(list.length===0){
+      wrap.innerHTML = `<div class="empty-state">अजून कोणतीही Activity नाही.</div>`;
+    } else {
+      wrap.innerHTML = list.map(n=>`
+        <div class="stat-card" style="border-left-color:${n.type==='seller'?'var(--success)':'var(--cyan)'};margin-bottom:10px;">
+          <div style="font-weight:700;font-size:13.5px;color:var(--primary-deep);">${escapeHTML(n.title)}</div>
+          <div style="font-size:13px;color:var(--ink-soft);margin-top:4px;">${escapeHTML(n.message)}</div>
+          <div style="font-size:11px;color:var(--ink-faint);margin-top:6px;">${new Date(n.createdAt).toLocaleString('en-IN')}</div>
+        </div>`).join('');
+    }
+    await api('/api/admin/notifications/mark-read', { method:'POST' });
+    updateNotifBadge();
+  }catch(err){ toast(err.message); }
+}
+async function updateNotifBadge(){
+  try{
+    const list = await api('/api/admin/notifications');
+    const unread = list.filter(n=>!n.read).length;
+    const navDot = document.getElementById('navNotifDot');
+    const tabBadge = document.getElementById('notifTabBadge');
+    if(navDot) navDot.classList.toggle('hidden', unread===0);
+    if(tabBadge){ tabBadge.textContent = unread; tabBadge.classList.toggle('hidden', unread===0); }
+  }catch(err){ /* not logged in yet, ignore */ }
+}
+document.getElementById('clearNotifBtn').addEventListener('click', async ()=>{
+  if(!confirm("सर्व Notifications Clear करायच्या का?")) return;
+  try{ await api('/api/admin/notifications', { method:'DELETE' }); renderNotifications(); toast("Notifications Clear झाल्या"); }
+  catch(err){ toast(err.message); }
+});
+
+/* ================= EMAIL (SMTP) SETTINGS ================= */
+async function loadSettingsIntoForm(){
+  try{
+    const s = await api('/api/admin/settings');
+    document.getElementById('stAdminEmail').value = s.adminEmail || '';
+    document.getElementById('stSmtpHost').value = s.smtpHost || '';
+    document.getElementById('stSmtpPort').value = s.smtpPort || 587;
+    document.getElementById('stSmtpUser').value = s.smtpUser || '';
+    document.getElementById('stSmtpPass').value = s.smtpPass || '';
+    document.getElementById('stFromEmail').value = s.fromEmail || '';
+    document.getElementById('stEnableEmail').checked = !!s.enabled;
+  }catch(err){ toast(err.message); }
+}
+document.getElementById('saveSettingsBtn').addEventListener('click', async ()=>{
+  const body = {
+    adminEmail: document.getElementById('stAdminEmail').value.trim(),
+    smtpHost: document.getElementById('stSmtpHost').value.trim(),
+    smtpPort: Number(document.getElementById('stSmtpPort').value) || 587,
+    smtpUser: document.getElementById('stSmtpUser').value.trim(),
+    smtpPass: document.getElementById('stSmtpPass').value.trim(),
+    fromEmail: document.getElementById('stFromEmail').value.trim(),
+    enabled: document.getElementById('stEnableEmail').checked,
+  };
+  try{
+    await api('/api/admin/settings', { method:'POST', body: JSON.stringify(body) });
+    toast("Settings Save झाल्या");
+  }catch(err){ toast(err.message); }
+});
+
+/* ================= ADMIN MANAGEMENT ================= */
+async function renderAdminList(){
+  const tbody = document.getElementById('adminListTable');
+  try{
+    const admins = await api('/api/admin/admins');
+    tbody.innerHTML = admins.map(a=>`
+      <tr>
+        <td>${escapeHTML(a.email)}</td>
+        <td>${new Date(a.createdAt).toLocaleDateString('en-IN')}</td>
+        <td>${a.role==='super_admin'?'<span class="badge badge-verified">Super Admin</span>':'<span class="badge badge-pending">Admin</span>'}</td>
+        <td>${a.role==='super_admin'?'<span style="color:var(--ink-faint);">Remove करता येत नाही</span>':`<button class="pill-btn pill-del" onclick="deleteAdmin('${a.id}')">Remove</button>`}</td>
+      </tr>`).join('');
+  }catch(err){ toast(err.message); }
+}
+document.getElementById('addAdminBtn').addEventListener('click', async ()=>{
+  const email = document.getElementById('naEmail').value.trim();
+  const password = document.getElementById('naPass').value.trim();
+  try{
+    await api('/api/admin/admins', { method:'POST', body: JSON.stringify({email, password}) });
+    document.getElementById('naEmail').value = '';
+    document.getElementById('naPass').value = '';
+    renderAdminList();
+    toast("नवीन Admin Add झाला");
+  }catch(err){ toast(err.message); }
+});
+async function deleteAdmin(id){
+  if(!confirm("या Admin चा Access काढून टाकायचा आहे का?")) return;
+  try{ await api('/api/admin/admins/'+id, { method:'DELETE' }); renderAdminList(); toast("Admin Access काढला"); }
+  catch(err){ toast(err.message); }
+}
+
+/* ================= CSV DOWNLOAD (auth header needed, so fetch+blob) ================= */
+async function downloadWithAuth(path, filename){
+  try{
+    const res = await fetch(path, { headers: { 'Authorization': 'Bearer ' + getToken() } });
+    if(!res.ok){ toast('Download करता आलं नाही'); return; }
+    const blob = await res.blob();
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    toast('Report Download झाला');
+  }catch(err){ toast('Download Error: ' + err.message); }
+}
+document.getElementById('downloadSellersBtn').addEventListener('click', ()=>{
+  downloadWithAuth('/api/admin/export/sellers.csv', 'CO2Connect_Sellers_Report.csv');
+});
+document.getElementById('downloadRequestsBtn').addEventListener('click', ()=>{
+  downloadWithAuth('/api/admin/export/requests.csv', 'CO2Connect_Requests_Report.csv');
+});
+
+/* ================= HOME STATS + GAUGE ================= */
+async function updateHomeStats(){
+  try{
+    const stats = await api('/api/stats/public-stats');
+    document.getElementById('statSuppliers').textContent = stats.suppliers;
+    document.getElementById('statCities').textContent = stats.cities;
+    document.getElementById('statRequests').textContent = stats.requests;
+    const rate = Math.min(96, 55 + stats.suppliers*4);
+    const angle = -90 + (rate/100)*180;
+    setTimeout(()=>{
+      document.getElementById('gaugeNeedle').setAttribute('transform', `rotate(${angle},150,150)`);
+    }, 300);
+  }catch(err){ /* silent */ }
+}
+
+/* ================= INIT ================= */
+renderCategoryGrid();
+populateCategorySelects();
+updateHomeStats();
+renderAdminGate();
+if(isAdminLoggedIn()) updateNotifBadge();
+</script>
+</body>
+</html>
